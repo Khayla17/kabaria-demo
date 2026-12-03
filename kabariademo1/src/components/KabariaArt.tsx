@@ -21,7 +21,11 @@ export const KabariaLogo: React.FC<{
       className="group inline-flex items-center text-left focus:outline-none cursor-pointer"
     >
       <img
-        src={inverted ? '/images/kabaria-logo-light.png' : '/images/kabaria-logo.png'}
+        src={
+          inverted
+            ? `${import.meta.env.BASE_URL}images/kabaria-logo-light.png`
+            : `${import.meta.env.BASE_URL}images/kabaria-logo.png`
+        }
         alt="Kabaria!"
         className={`${heightClass} w-auto object-contain select-none`}
       />
@@ -178,7 +182,7 @@ export const ParticleStage: React.FC<{ mood: MotionMood; active?: boolean }> = (
           >
             {mood === 'sparkles' ? (
               <svg width={p.size} height={p.size} viewBox="0 0 24 24" fill={color}>
-                <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+                <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
               </svg>
             ) : mood === 'petals' ? (
               <div
