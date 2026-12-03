@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --plum-950: #380720;
+    --plum-900: #4d0c2d;
+    --plum-800: #64133d;
+    --plum-700: #7a1c4d;
+    --plum-500: #9d3a6d;
+    --butter-200: #fff6cf;
+    --butter-300: #fde588;
+    --butter-400: #fbd656;
+    --blush-50: #fdf5f8;
+    --blush-100: #f9e8ee;
+    --cream-bg: #fffdfb;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Custom Kabaria Decorative Textures & Animations */
+.kabaria-grunge-plum {
+  background-color: #64133d;
+  background-image:
+    radial-gradient(circle at 18% 25%, rgba(253, 229, 136, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 14px 14px;
+}
+
+.kabaria-scallop-top {
+  background-image: radial-gradient(circle at 20px 24px, #64133d 22px, transparent 23px);
+  background-size: 40px 24px;
+  background-repeat: repeat-x;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+@keyframes sparklePulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.22) rotate(15deg);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparklePulse 3.2s ease-in-out infinite;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  transition: none;
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmerSweep 0.85s ease-out forwards;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fdf5f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #d7b2c3;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64133d;
+}
